@@ -1,0 +1,15 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# sel=0 passes a, sel=1 passes b
+# Start: a=1, b=0, sel=0 => out=a=1
+# Switch sel: out should follow b=0
+# Change b: out should follow b=1
+# Switch sel back: out should follow a=1
+# Change a: out should follow a=0
+init a=1 b=0 sel=0 sel_n=1
+step 10 sel=1 sel_n=0
+step 20 b=1
+step 30 sel=0 sel_n=1
+step 40 a=0
+stop 50

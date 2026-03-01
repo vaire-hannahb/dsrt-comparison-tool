@@ -1,0 +1,11 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# Gate on, toggle src: 0 -> 1 -> 0; drn should follow
+# Then gate off, toggle src: drn should stop following
+init gate=1 src=0
+step 10 src=1
+step 20 src=0
+step 30 gate=0
+step 40 src=1
+stop 50

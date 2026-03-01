@@ -1,0 +1,21 @@
+schema dsrt-netlist/v0
+
+node Vdd
+node Gnd
+node wl
+node bl
+node bl_n
+node q
+node q_n
+
+# Cross-coupled inverter 1: q_n -> q
+tx tp0 pmos q_n Vdd q
+tx tn0 nmos q_n Gnd q
+
+# Cross-coupled inverter 2: q -> q_n
+tx tp1 pmos q Vdd q_n
+tx tn1 nmos q Gnd q_n
+
+# Access transistors (word line controlled)
+tx ta0 nmos wl bl q
+tx ta1 nmos wl bl_n q_n

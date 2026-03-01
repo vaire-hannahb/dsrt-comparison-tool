@@ -1,0 +1,9 @@
+schema dsrt-netlist/v0
+
+node Vdd
+node Gnd
+node inp
+node out
+
+tx tp0 pmos inp Vdd out
+tx tn0 nmos inp Gnd out

@@ -1,0 +1,10 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# Cycle inp through 0 -> 1 -> 0 -> 1, watch out toggle
+init Vdd=1 Gnd=0 inp=0
+step 10 inp=1
+step 20 inp=0
+step 30 inp=1
+step 40 inp=0
+stop 50

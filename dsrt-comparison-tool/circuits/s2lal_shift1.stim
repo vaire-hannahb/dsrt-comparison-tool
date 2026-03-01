@@ -1,0 +1,139 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# S2LAL 1-stage shift register
+# Input sequence: 1010101010101010
+# 8 clocks, 2 data signals, 128 ticks
+
+init Vdd=1 Gnd=0 clk0_s=0 clk0_x=1 clk1_s=0 clk1_x=1 clk2_s=0 clk2_x=1 clk3_s=0 clk3_x=1 clk4_s=1 clk4_x=0 clk5_s=1 clk5_x=0 clk6_s=1 clk6_x=0 clk7_s=1 clk7_x=0 sig0_s=0 sig0_x=1 sig1_s=0 sig1_x=1
+
+step 10 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 20 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 30 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 40 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 50 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 60 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 70 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 80 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 90 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 100 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 110 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 120 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 130 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 140 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 150 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 160 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 170 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 180 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 190 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 200 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 210 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 220 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 230 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 240 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 250 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 260 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 270 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 280 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 290 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 300 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 310 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 320 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 330 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 340 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 350 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 360 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 370 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 380 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 390 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 400 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 410 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 420 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 430 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 440 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 450 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 460 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 470 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 480 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 490 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 500 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 510 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 520 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 530 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 540 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 550 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 560 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 570 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 580 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 590 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 600 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 610 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 620 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 630 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 640 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 650 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 660 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 670 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 680 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 690 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 700 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 710 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 720 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 730 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 740 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 750 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 760 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 770 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 780 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 790 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 800 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 810 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 820 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 830 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 840 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 850 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 860 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 870 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 880 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 890 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 900 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 910 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 920 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 930 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 940 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 950 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 960 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 970 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 980 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 990 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 1000 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 1010 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 1020 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 1030 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 1040 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 1050 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 1060 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 1070 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 1080 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 1090 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 1100 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 1110 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 1120 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+step 1130 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1 sig0_s=1 sig0_x=0
+step 1140 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1 sig1_s=1 sig1_x=0
+step 1150 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 1160 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 1170 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 1180 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 1190 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0 sig0_s=0 sig0_x=1
+step 1200 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0 sig1_s=0 sig1_x=1
+step 1210 clk0_s=1 clk0_x=0 clk4_s=0 clk4_x=1
+step 1220 clk1_s=1 clk1_x=0 clk5_s=0 clk5_x=1
+step 1230 clk2_s=1 clk2_x=0 clk6_s=0 clk6_x=1
+step 1240 clk3_s=1 clk3_x=0 clk7_s=0 clk7_x=1
+step 1250 clk0_s=0 clk0_x=1 clk4_s=1 clk4_x=0
+step 1260 clk1_s=0 clk1_x=1 clk5_s=1 clk5_x=0
+step 1270 clk2_s=0 clk2_x=1 clk6_s=1 clk6_x=0
+step 1280 clk3_s=0 clk3_x=1 clk7_s=1 clk7_x=0
+
+stop 1290

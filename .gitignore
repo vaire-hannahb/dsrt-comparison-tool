@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Results
+results/
+
+# Editor temp files
+*~
+
+# dsrt-irsim
+dsrt-irsim/irsim-src/
+dsrt-irsim/target/
+

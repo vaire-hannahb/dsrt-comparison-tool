@@ -1,0 +1,14 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# Write 1: bl=1, bl_n=0, open word line
+# Close word line, flip bit lines
+# Write 0: bl=0, bl_n=1, open word line
+# Close word line and check
+init Vdd=1 Gnd=0 wl=0 bl=1 bl_n=0
+step 10 wl=1
+step 20 wl=0
+step 30 bl=0 bl_n=1
+step 40 wl=1
+step 50 wl=0
+stop 60

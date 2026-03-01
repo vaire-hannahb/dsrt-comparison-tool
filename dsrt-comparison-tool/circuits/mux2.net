@@ -1,0 +1,15 @@
+schema dsrt-netlist/v0
+
+node a
+node b
+node sel
+node sel_n
+node out
+
+# Transmission gate 1: sel=0 passes a to out
+tx tn0 nmos sel_n a out
+tx tp0 pmos sel a out
+
+# Transmission gate 2: sel=1 passes b to out
+tx tn1 nmos sel b out
+tx tp1 pmos sel_n b out

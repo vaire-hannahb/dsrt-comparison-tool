@@ -1,0 +1,604 @@
+schema dsrt-netlist/v0
+
+# Power rails
+node Vdd
+node Gnd
+
+# Clock signals (dual-rail, phases 0-7)
+node clk0_s
+node clk0_x
+node clk1_s
+node clk1_x
+node clk2_s
+node clk2_x
+node clk3_s
+node clk3_x
+node clk4_s
+node clk4_x
+node clk5_s
+node clk5_x
+node clk6_s
+node clk6_x
+node clk7_s
+node clk7_x
+
+# Pipeline data signals (dual-rail, sig0-sig16)
+node sig0_s
+node sig0_x
+node sig1_s
+node sig1_x
+node sig2_s
+node sig2_x
+node sig3_s
+node sig3_x
+node sig4_s
+node sig4_x
+node sig5_s
+node sig5_x
+node sig6_s
+node sig6_x
+node sig7_s
+node sig7_x
+node sig8_s
+node sig8_x
+node sig9_s
+node sig9_x
+node sig10_s
+node sig10_x
+node sig11_s
+node sig11_x
+node sig12_s
+node sig12_x
+node sig13_s
+node sig13_x
+node sig14_s
+node sig14_x
+node sig15_s
+node sig15_x
+node sig16_s
+node sig16_x
+
+# Stage 0 internals
+node fwd0_s
+node fwd0_x
+node bwd0_s
+node bwd0_x
+# Stage 1 internals
+node fwd1_s
+node fwd1_x
+node bwd1_s
+node bwd1_x
+# Stage 2 internals
+node fwd2_s
+node fwd2_x
+node bwd2_s
+node bwd2_x
+# Stage 3 internals
+node fwd3_s
+node fwd3_x
+node bwd3_s
+node bwd3_x
+# Stage 4 internals
+node fwd4_s
+node fwd4_x
+node bwd4_s
+node bwd4_x
+# Stage 5 internals
+node fwd5_s
+node fwd5_x
+node bwd5_s
+node bwd5_x
+# Stage 6 internals
+node fwd6_s
+node fwd6_x
+node bwd6_s
+node bwd6_x
+# Stage 7 internals
+node fwd7_s
+node fwd7_x
+node bwd7_s
+node bwd7_x
+# Stage 8 internals
+node fwd8_s
+node fwd8_x
+node bwd8_s
+node bwd8_x
+# Stage 9 internals
+node fwd9_s
+node fwd9_x
+node bwd9_s
+node bwd9_x
+# Stage 10 internals
+node fwd10_s
+node fwd10_x
+node bwd10_s
+node bwd10_x
+# Stage 11 internals
+node fwd11_s
+node fwd11_x
+node bwd11_s
+node bwd11_x
+# Stage 12 internals
+node fwd12_s
+node fwd12_x
+node bwd12_s
+node bwd12_x
+# Stage 13 internals
+node fwd13_s
+node fwd13_x
+node bwd13_s
+node bwd13_x
+# Stage 14 internals
+node fwd14_s
+node fwd14_x
+node bwd14_s
+node bwd14_x
+# Stage 15 internals
+node fwd15_s
+node fwd15_x
+node bwd15_s
+node bwd15_x
+
+# ── Stage 0: sig0 → sig1 (phase 0) ───────────────────
+# Forward unlatched buffer (sig0 → fwd0, driven by clk1)
+tx s0_ftn0 nmos sig0_s clk1_s fwd0_s
+tx s0_ftp0 pmos sig0_x clk1_s fwd0_s
+tx s0_ftn1 nmos sig0_x fwd0_s Gnd
+tx s0_ftp1 pmos sig0_s Vdd fwd0_x
+tx s0_ftn2 nmos sig0_s fwd0_x clk1_x
+tx s0_ftp2 pmos sig0_x fwd0_x clk1_x
+
+# Forward tgate (fwd0 → sig1, controlled by clk0)
+tx s0_ftn3 nmos clk0_s fwd0_s sig1_s
+tx s0_ftp3 pmos clk0_x fwd0_s sig1_s
+tx s0_ftn4 nmos clk0_s fwd0_x sig1_x
+tx s0_ftp4 pmos clk0_x fwd0_x sig1_x
+
+# Backward unlatched buffer (sig1 → bwd0, driven by clk2)
+tx s0_btn0 nmos sig1_s clk2_s bwd0_s
+tx s0_btp0 pmos sig1_x clk2_s bwd0_s
+tx s0_btn1 nmos sig1_x bwd0_s Gnd
+tx s0_btp1 pmos sig1_s Vdd bwd0_x
+tx s0_btn2 nmos sig1_s bwd0_x clk2_x
+tx s0_btp2 pmos sig1_x bwd0_x clk2_x
+
+# Backward tgate (bwd0 → sig0, controlled by clk3)
+tx s0_btn3 nmos clk3_s bwd0_s sig0_s
+tx s0_btp3 pmos clk3_x bwd0_s sig0_s
+tx s0_btn4 nmos clk3_s bwd0_x sig0_x
+tx s0_btp4 pmos clk3_x bwd0_x sig0_x
+
+# ── Stage 1: sig1 → sig2 (phase 1) ───────────────────
+# Forward unlatched buffer (sig1 → fwd1, driven by clk2)
+tx s1_ftn0 nmos sig1_s clk2_s fwd1_s
+tx s1_ftp0 pmos sig1_x clk2_s fwd1_s
+tx s1_ftn1 nmos sig1_x fwd1_s Gnd
+tx s1_ftp1 pmos sig1_s Vdd fwd1_x
+tx s1_ftn2 nmos sig1_s fwd1_x clk2_x
+tx s1_ftp2 pmos sig1_x fwd1_x clk2_x
+
+# Forward tgate (fwd1 → sig2, controlled by clk1)
+tx s1_ftn3 nmos clk1_s fwd1_s sig2_s
+tx s1_ftp3 pmos clk1_x fwd1_s sig2_s
+tx s1_ftn4 nmos clk1_s fwd1_x sig2_x
+tx s1_ftp4 pmos clk1_x fwd1_x sig2_x
+
+# Backward unlatched buffer (sig2 → bwd1, driven by clk3)
+tx s1_btn0 nmos sig2_s clk3_s bwd1_s
+tx s1_btp0 pmos sig2_x clk3_s bwd1_s
+tx s1_btn1 nmos sig2_x bwd1_s Gnd
+tx s1_btp1 pmos sig2_s Vdd bwd1_x
+tx s1_btn2 nmos sig2_s bwd1_x clk3_x
+tx s1_btp2 pmos sig2_x bwd1_x clk3_x
+
+# Backward tgate (bwd1 → sig1, controlled by clk4)
+tx s1_btn3 nmos clk4_s bwd1_s sig1_s
+tx s1_btp3 pmos clk4_x bwd1_s sig1_s
+tx s1_btn4 nmos clk4_s bwd1_x sig1_x
+tx s1_btp4 pmos clk4_x bwd1_x sig1_x
+
+# ── Stage 2: sig2 → sig3 (phase 2) ───────────────────
+# Forward unlatched buffer (sig2 → fwd2, driven by clk3)
+tx s2_ftn0 nmos sig2_s clk3_s fwd2_s
+tx s2_ftp0 pmos sig2_x clk3_s fwd2_s
+tx s2_ftn1 nmos sig2_x fwd2_s Gnd
+tx s2_ftp1 pmos sig2_s Vdd fwd2_x
+tx s2_ftn2 nmos sig2_s fwd2_x clk3_x
+tx s2_ftp2 pmos sig2_x fwd2_x clk3_x
+
+# Forward tgate (fwd2 → sig3, controlled by clk2)
+tx s2_ftn3 nmos clk2_s fwd2_s sig3_s
+tx s2_ftp3 pmos clk2_x fwd2_s sig3_s
+tx s2_ftn4 nmos clk2_s fwd2_x sig3_x
+tx s2_ftp4 pmos clk2_x fwd2_x sig3_x
+
+# Backward unlatched buffer (sig3 → bwd2, driven by clk4)
+tx s2_btn0 nmos sig3_s clk4_s bwd2_s
+tx s2_btp0 pmos sig3_x clk4_s bwd2_s
+tx s2_btn1 nmos sig3_x bwd2_s Gnd
+tx s2_btp1 pmos sig3_s Vdd bwd2_x
+tx s2_btn2 nmos sig3_s bwd2_x clk4_x
+tx s2_btp2 pmos sig3_x bwd2_x clk4_x
+
+# Backward tgate (bwd2 → sig2, controlled by clk5)
+tx s2_btn3 nmos clk5_s bwd2_s sig2_s
+tx s2_btp3 pmos clk5_x bwd2_s sig2_s
+tx s2_btn4 nmos clk5_s bwd2_x sig2_x
+tx s2_btp4 pmos clk5_x bwd2_x sig2_x
+
+# ── Stage 3: sig3 → sig4 (phase 3) ───────────────────
+# Forward unlatched buffer (sig3 → fwd3, driven by clk4)
+tx s3_ftn0 nmos sig3_s clk4_s fwd3_s
+tx s3_ftp0 pmos sig3_x clk4_s fwd3_s
+tx s3_ftn1 nmos sig3_x fwd3_s Gnd
+tx s3_ftp1 pmos sig3_s Vdd fwd3_x
+tx s3_ftn2 nmos sig3_s fwd3_x clk4_x
+tx s3_ftp2 pmos sig3_x fwd3_x clk4_x
+
+# Forward tgate (fwd3 → sig4, controlled by clk3)
+tx s3_ftn3 nmos clk3_s fwd3_s sig4_s
+tx s3_ftp3 pmos clk3_x fwd3_s sig4_s
+tx s3_ftn4 nmos clk3_s fwd3_x sig4_x
+tx s3_ftp4 pmos clk3_x fwd3_x sig4_x
+
+# Backward unlatched buffer (sig4 → bwd3, driven by clk5)
+tx s3_btn0 nmos sig4_s clk5_s bwd3_s
+tx s3_btp0 pmos sig4_x clk5_s bwd3_s
+tx s3_btn1 nmos sig4_x bwd3_s Gnd
+tx s3_btp1 pmos sig4_s Vdd bwd3_x
+tx s3_btn2 nmos sig4_s bwd3_x clk5_x
+tx s3_btp2 pmos sig4_x bwd3_x clk5_x
+
+# Backward tgate (bwd3 → sig3, controlled by clk6)
+tx s3_btn3 nmos clk6_s bwd3_s sig3_s
+tx s3_btp3 pmos clk6_x bwd3_s sig3_s
+tx s3_btn4 nmos clk6_s bwd3_x sig3_x
+tx s3_btp4 pmos clk6_x bwd3_x sig3_x
+
+# ── Stage 4: sig4 → sig5 (phase 4) ───────────────────
+# Forward unlatched buffer (sig4 → fwd4, driven by clk5)
+tx s4_ftn0 nmos sig4_s clk5_s fwd4_s
+tx s4_ftp0 pmos sig4_x clk5_s fwd4_s
+tx s4_ftn1 nmos sig4_x fwd4_s Gnd
+tx s4_ftp1 pmos sig4_s Vdd fwd4_x
+tx s4_ftn2 nmos sig4_s fwd4_x clk5_x
+tx s4_ftp2 pmos sig4_x fwd4_x clk5_x
+
+# Forward tgate (fwd4 → sig5, controlled by clk4)
+tx s4_ftn3 nmos clk4_s fwd4_s sig5_s
+tx s4_ftp3 pmos clk4_x fwd4_s sig5_s
+tx s4_ftn4 nmos clk4_s fwd4_x sig5_x
+tx s4_ftp4 pmos clk4_x fwd4_x sig5_x
+
+# Backward unlatched buffer (sig5 → bwd4, driven by clk6)
+tx s4_btn0 nmos sig5_s clk6_s bwd4_s
+tx s4_btp0 pmos sig5_x clk6_s bwd4_s
+tx s4_btn1 nmos sig5_x bwd4_s Gnd
+tx s4_btp1 pmos sig5_s Vdd bwd4_x
+tx s4_btn2 nmos sig5_s bwd4_x clk6_x
+tx s4_btp2 pmos sig5_x bwd4_x clk6_x
+
+# Backward tgate (bwd4 → sig4, controlled by clk7)
+tx s4_btn3 nmos clk7_s bwd4_s sig4_s
+tx s4_btp3 pmos clk7_x bwd4_s sig4_s
+tx s4_btn4 nmos clk7_s bwd4_x sig4_x
+tx s4_btp4 pmos clk7_x bwd4_x sig4_x
+
+# ── Stage 5: sig5 → sig6 (phase 5) ───────────────────
+# Forward unlatched buffer (sig5 → fwd5, driven by clk6)
+tx s5_ftn0 nmos sig5_s clk6_s fwd5_s
+tx s5_ftp0 pmos sig5_x clk6_s fwd5_s
+tx s5_ftn1 nmos sig5_x fwd5_s Gnd
+tx s5_ftp1 pmos sig5_s Vdd fwd5_x
+tx s5_ftn2 nmos sig5_s fwd5_x clk6_x
+tx s5_ftp2 pmos sig5_x fwd5_x clk6_x
+
+# Forward tgate (fwd5 → sig6, controlled by clk5)
+tx s5_ftn3 nmos clk5_s fwd5_s sig6_s
+tx s5_ftp3 pmos clk5_x fwd5_s sig6_s
+tx s5_ftn4 nmos clk5_s fwd5_x sig6_x
+tx s5_ftp4 pmos clk5_x fwd5_x sig6_x
+
+# Backward unlatched buffer (sig6 → bwd5, driven by clk7)
+tx s5_btn0 nmos sig6_s clk7_s bwd5_s
+tx s5_btp0 pmos sig6_x clk7_s bwd5_s
+tx s5_btn1 nmos sig6_x bwd5_s Gnd
+tx s5_btp1 pmos sig6_s Vdd bwd5_x
+tx s5_btn2 nmos sig6_s bwd5_x clk7_x
+tx s5_btp2 pmos sig6_x bwd5_x clk7_x
+
+# Backward tgate (bwd5 → sig5, controlled by clk0)
+tx s5_btn3 nmos clk0_s bwd5_s sig5_s
+tx s5_btp3 pmos clk0_x bwd5_s sig5_s
+tx s5_btn4 nmos clk0_s bwd5_x sig5_x
+tx s5_btp4 pmos clk0_x bwd5_x sig5_x
+
+# ── Stage 6: sig6 → sig7 (phase 6) ───────────────────
+# Forward unlatched buffer (sig6 → fwd6, driven by clk7)
+tx s6_ftn0 nmos sig6_s clk7_s fwd6_s
+tx s6_ftp0 pmos sig6_x clk7_s fwd6_s
+tx s6_ftn1 nmos sig6_x fwd6_s Gnd
+tx s6_ftp1 pmos sig6_s Vdd fwd6_x
+tx s6_ftn2 nmos sig6_s fwd6_x clk7_x
+tx s6_ftp2 pmos sig6_x fwd6_x clk7_x
+
+# Forward tgate (fwd6 → sig7, controlled by clk6)
+tx s6_ftn3 nmos clk6_s fwd6_s sig7_s
+tx s6_ftp3 pmos clk6_x fwd6_s sig7_s
+tx s6_ftn4 nmos clk6_s fwd6_x sig7_x
+tx s6_ftp4 pmos clk6_x fwd6_x sig7_x
+
+# Backward unlatched buffer (sig7 → bwd6, driven by clk0)
+tx s6_btn0 nmos sig7_s clk0_s bwd6_s
+tx s6_btp0 pmos sig7_x clk0_s bwd6_s
+tx s6_btn1 nmos sig7_x bwd6_s Gnd
+tx s6_btp1 pmos sig7_s Vdd bwd6_x
+tx s6_btn2 nmos sig7_s bwd6_x clk0_x
+tx s6_btp2 pmos sig7_x bwd6_x clk0_x
+
+# Backward tgate (bwd6 → sig6, controlled by clk1)
+tx s6_btn3 nmos clk1_s bwd6_s sig6_s
+tx s6_btp3 pmos clk1_x bwd6_s sig6_s
+tx s6_btn4 nmos clk1_s bwd6_x sig6_x
+tx s6_btp4 pmos clk1_x bwd6_x sig6_x
+
+# ── Stage 7: sig7 → sig8 (phase 7) ───────────────────
+# Forward unlatched buffer (sig7 → fwd7, driven by clk0)
+tx s7_ftn0 nmos sig7_s clk0_s fwd7_s
+tx s7_ftp0 pmos sig7_x clk0_s fwd7_s
+tx s7_ftn1 nmos sig7_x fwd7_s Gnd
+tx s7_ftp1 pmos sig7_s Vdd fwd7_x
+tx s7_ftn2 nmos sig7_s fwd7_x clk0_x
+tx s7_ftp2 pmos sig7_x fwd7_x clk0_x
+
+# Forward tgate (fwd7 → sig8, controlled by clk7)
+tx s7_ftn3 nmos clk7_s fwd7_s sig8_s
+tx s7_ftp3 pmos clk7_x fwd7_s sig8_s
+tx s7_ftn4 nmos clk7_s fwd7_x sig8_x
+tx s7_ftp4 pmos clk7_x fwd7_x sig8_x
+
+# Backward unlatched buffer (sig8 → bwd7, driven by clk1)
+tx s7_btn0 nmos sig8_s clk1_s bwd7_s
+tx s7_btp0 pmos sig8_x clk1_s bwd7_s
+tx s7_btn1 nmos sig8_x bwd7_s Gnd
+tx s7_btp1 pmos sig8_s Vdd bwd7_x
+tx s7_btn2 nmos sig8_s bwd7_x clk1_x
+tx s7_btp2 pmos sig8_x bwd7_x clk1_x
+
+# Backward tgate (bwd7 → sig7, controlled by clk2)
+tx s7_btn3 nmos clk2_s bwd7_s sig7_s
+tx s7_btp3 pmos clk2_x bwd7_s sig7_s
+tx s7_btn4 nmos clk2_s bwd7_x sig7_x
+tx s7_btp4 pmos clk2_x bwd7_x sig7_x
+
+# ── Stage 8: sig8 → sig9 (phase 8) ───────────────────
+# Forward unlatched buffer (sig8 → fwd8, driven by clk1)
+tx s8_ftn0 nmos sig8_s clk1_s fwd8_s
+tx s8_ftp0 pmos sig8_x clk1_s fwd8_s
+tx s8_ftn1 nmos sig8_x fwd8_s Gnd
+tx s8_ftp1 pmos sig8_s Vdd fwd8_x
+tx s8_ftn2 nmos sig8_s fwd8_x clk1_x
+tx s8_ftp2 pmos sig8_x fwd8_x clk1_x
+
+# Forward tgate (fwd8 → sig9, controlled by clk0)
+tx s8_ftn3 nmos clk0_s fwd8_s sig9_s
+tx s8_ftp3 pmos clk0_x fwd8_s sig9_s
+tx s8_ftn4 nmos clk0_s fwd8_x sig9_x
+tx s8_ftp4 pmos clk0_x fwd8_x sig9_x
+
+# Backward unlatched buffer (sig9 → bwd8, driven by clk2)
+tx s8_btn0 nmos sig9_s clk2_s bwd8_s
+tx s8_btp0 pmos sig9_x clk2_s bwd8_s
+tx s8_btn1 nmos sig9_x bwd8_s Gnd
+tx s8_btp1 pmos sig9_s Vdd bwd8_x
+tx s8_btn2 nmos sig9_s bwd8_x clk2_x
+tx s8_btp2 pmos sig9_x bwd8_x clk2_x
+
+# Backward tgate (bwd8 → sig8, controlled by clk3)
+tx s8_btn3 nmos clk3_s bwd8_s sig8_s
+tx s8_btp3 pmos clk3_x bwd8_s sig8_s
+tx s8_btn4 nmos clk3_s bwd8_x sig8_x
+tx s8_btp4 pmos clk3_x bwd8_x sig8_x
+
+# ── Stage 9: sig9 → sig10 (phase 9) ──────────────────
+# Forward unlatched buffer (sig9 → fwd9, driven by clk2)
+tx s9_ftn0 nmos sig9_s clk2_s fwd9_s
+tx s9_ftp0 pmos sig9_x clk2_s fwd9_s
+tx s9_ftn1 nmos sig9_x fwd9_s Gnd
+tx s9_ftp1 pmos sig9_s Vdd fwd9_x
+tx s9_ftn2 nmos sig9_s fwd9_x clk2_x
+tx s9_ftp2 pmos sig9_x fwd9_x clk2_x
+
+# Forward tgate (fwd9 → sig10, controlled by clk1)
+tx s9_ftn3 nmos clk1_s fwd9_s sig10_s
+tx s9_ftp3 pmos clk1_x fwd9_s sig10_s
+tx s9_ftn4 nmos clk1_s fwd9_x sig10_x
+tx s9_ftp4 pmos clk1_x fwd9_x sig10_x
+
+# Backward unlatched buffer (sig10 → bwd9, driven by clk3)
+tx s9_btn0 nmos sig10_s clk3_s bwd9_s
+tx s9_btp0 pmos sig10_x clk3_s bwd9_s
+tx s9_btn1 nmos sig10_x bwd9_s Gnd
+tx s9_btp1 pmos sig10_s Vdd bwd9_x
+tx s9_btn2 nmos sig10_s bwd9_x clk3_x
+tx s9_btp2 pmos sig10_x bwd9_x clk3_x
+
+# Backward tgate (bwd9 → sig9, controlled by clk4)
+tx s9_btn3 nmos clk4_s bwd9_s sig9_s
+tx s9_btp3 pmos clk4_x bwd9_s sig9_s
+tx s9_btn4 nmos clk4_s bwd9_x sig9_x
+tx s9_btp4 pmos clk4_x bwd9_x sig9_x
+
+# ── Stage 10: sig10 → sig11 (phase 10) ───────────────
+# Forward unlatched buffer (sig10 → fwd10, driven by clk3)
+tx s10_ftn0 nmos sig10_s clk3_s fwd10_s
+tx s10_ftp0 pmos sig10_x clk3_s fwd10_s
+tx s10_ftn1 nmos sig10_x fwd10_s Gnd
+tx s10_ftp1 pmos sig10_s Vdd fwd10_x
+tx s10_ftn2 nmos sig10_s fwd10_x clk3_x
+tx s10_ftp2 pmos sig10_x fwd10_x clk3_x
+
+# Forward tgate (fwd10 → sig11, controlled by clk2)
+tx s10_ftn3 nmos clk2_s fwd10_s sig11_s
+tx s10_ftp3 pmos clk2_x fwd10_s sig11_s
+tx s10_ftn4 nmos clk2_s fwd10_x sig11_x
+tx s10_ftp4 pmos clk2_x fwd10_x sig11_x
+
+# Backward unlatched buffer (sig11 → bwd10, driven by clk4)
+tx s10_btn0 nmos sig11_s clk4_s bwd10_s
+tx s10_btp0 pmos sig11_x clk4_s bwd10_s
+tx s10_btn1 nmos sig11_x bwd10_s Gnd
+tx s10_btp1 pmos sig11_s Vdd bwd10_x
+tx s10_btn2 nmos sig11_s bwd10_x clk4_x
+tx s10_btp2 pmos sig11_x bwd10_x clk4_x
+
+# Backward tgate (bwd10 → sig10, controlled by clk5)
+tx s10_btn3 nmos clk5_s bwd10_s sig10_s
+tx s10_btp3 pmos clk5_x bwd10_s sig10_s
+tx s10_btn4 nmos clk5_s bwd10_x sig10_x
+tx s10_btp4 pmos clk5_x bwd10_x sig10_x
+
+# ── Stage 11: sig11 → sig12 (phase 11) ───────────────
+# Forward unlatched buffer (sig11 → fwd11, driven by clk4)
+tx s11_ftn0 nmos sig11_s clk4_s fwd11_s
+tx s11_ftp0 pmos sig11_x clk4_s fwd11_s
+tx s11_ftn1 nmos sig11_x fwd11_s Gnd
+tx s11_ftp1 pmos sig11_s Vdd fwd11_x
+tx s11_ftn2 nmos sig11_s fwd11_x clk4_x
+tx s11_ftp2 pmos sig11_x fwd11_x clk4_x
+
+# Forward tgate (fwd11 → sig12, controlled by clk3)
+tx s11_ftn3 nmos clk3_s fwd11_s sig12_s
+tx s11_ftp3 pmos clk3_x fwd11_s sig12_s
+tx s11_ftn4 nmos clk3_s fwd11_x sig12_x
+tx s11_ftp4 pmos clk3_x fwd11_x sig12_x
+
+# Backward unlatched buffer (sig12 → bwd11, driven by clk5)
+tx s11_btn0 nmos sig12_s clk5_s bwd11_s
+tx s11_btp0 pmos sig12_x clk5_s bwd11_s
+tx s11_btn1 nmos sig12_x bwd11_s Gnd
+tx s11_btp1 pmos sig12_s Vdd bwd11_x
+tx s11_btn2 nmos sig12_s bwd11_x clk5_x
+tx s11_btp2 pmos sig12_x bwd11_x clk5_x
+
+# Backward tgate (bwd11 → sig11, controlled by clk6)
+tx s11_btn3 nmos clk6_s bwd11_s sig11_s
+tx s11_btp3 pmos clk6_x bwd11_s sig11_s
+tx s11_btn4 nmos clk6_s bwd11_x sig11_x
+tx s11_btp4 pmos clk6_x bwd11_x sig11_x
+
+# ── Stage 12: sig12 → sig13 (phase 12) ───────────────
+# Forward unlatched buffer (sig12 → fwd12, driven by clk5)
+tx s12_ftn0 nmos sig12_s clk5_s fwd12_s
+tx s12_ftp0 pmos sig12_x clk5_s fwd12_s
+tx s12_ftn1 nmos sig12_x fwd12_s Gnd
+tx s12_ftp1 pmos sig12_s Vdd fwd12_x
+tx s12_ftn2 nmos sig12_s fwd12_x clk5_x
+tx s12_ftp2 pmos sig12_x fwd12_x clk5_x
+
+# Forward tgate (fwd12 → sig13, controlled by clk4)
+tx s12_ftn3 nmos clk4_s fwd12_s sig13_s
+tx s12_ftp3 pmos clk4_x fwd12_s sig13_s
+tx s12_ftn4 nmos clk4_s fwd12_x sig13_x
+tx s12_ftp4 pmos clk4_x fwd12_x sig13_x
+
+# Backward unlatched buffer (sig13 → bwd12, driven by clk6)
+tx s12_btn0 nmos sig13_s clk6_s bwd12_s
+tx s12_btp0 pmos sig13_x clk6_s bwd12_s
+tx s12_btn1 nmos sig13_x bwd12_s Gnd
+tx s12_btp1 pmos sig13_s Vdd bwd12_x
+tx s12_btn2 nmos sig13_s bwd12_x clk6_x
+tx s12_btp2 pmos sig13_x bwd12_x clk6_x
+
+# Backward tgate (bwd12 → sig12, controlled by clk7)
+tx s12_btn3 nmos clk7_s bwd12_s sig12_s
+tx s12_btp3 pmos clk7_x bwd12_s sig12_s
+tx s12_btn4 nmos clk7_s bwd12_x sig12_x
+tx s12_btp4 pmos clk7_x bwd12_x sig12_x
+
+# ── Stage 13: sig13 → sig14 (phase 13) ───────────────
+# Forward unlatched buffer (sig13 → fwd13, driven by clk6)
+tx s13_ftn0 nmos sig13_s clk6_s fwd13_s
+tx s13_ftp0 pmos sig13_x clk6_s fwd13_s
+tx s13_ftn1 nmos sig13_x fwd13_s Gnd
+tx s13_ftp1 pmos sig13_s Vdd fwd13_x
+tx s13_ftn2 nmos sig13_s fwd13_x clk6_x
+tx s13_ftp2 pmos sig13_x fwd13_x clk6_x
+
+# Forward tgate (fwd13 → sig14, controlled by clk5)
+tx s13_ftn3 nmos clk5_s fwd13_s sig14_s
+tx s13_ftp3 pmos clk5_x fwd13_s sig14_s
+tx s13_ftn4 nmos clk5_s fwd13_x sig14_x
+tx s13_ftp4 pmos clk5_x fwd13_x sig14_x
+
+# Backward unlatched buffer (sig14 → bwd13, driven by clk7)
+tx s13_btn0 nmos sig14_s clk7_s bwd13_s
+tx s13_btp0 pmos sig14_x clk7_s bwd13_s
+tx s13_btn1 nmos sig14_x bwd13_s Gnd
+tx s13_btp1 pmos sig14_s Vdd bwd13_x
+tx s13_btn2 nmos sig14_s bwd13_x clk7_x
+tx s13_btp2 pmos sig14_x bwd13_x clk7_x
+
+# Backward tgate (bwd13 → sig13, controlled by clk0)
+tx s13_btn3 nmos clk0_s bwd13_s sig13_s
+tx s13_btp3 pmos clk0_x bwd13_s sig13_s
+tx s13_btn4 nmos clk0_s bwd13_x sig13_x
+tx s13_btp4 pmos clk0_x bwd13_x sig13_x
+
+# ── Stage 14: sig14 → sig15 (phase 14) ───────────────
+# Forward unlatched buffer (sig14 → fwd14, driven by clk7)
+tx s14_ftn0 nmos sig14_s clk7_s fwd14_s
+tx s14_ftp0 pmos sig14_x clk7_s fwd14_s
+tx s14_ftn1 nmos sig14_x fwd14_s Gnd
+tx s14_ftp1 pmos sig14_s Vdd fwd14_x
+tx s14_ftn2 nmos sig14_s fwd14_x clk7_x
+tx s14_ftp2 pmos sig14_x fwd14_x clk7_x
+
+# Forward tgate (fwd14 → sig15, controlled by clk6)
+tx s14_ftn3 nmos clk6_s fwd14_s sig15_s
+tx s14_ftp3 pmos clk6_x fwd14_s sig15_s
+tx s14_ftn4 nmos clk6_s fwd14_x sig15_x
+tx s14_ftp4 pmos clk6_x fwd14_x sig15_x
+
+# Backward unlatched buffer (sig15 → bwd14, driven by clk0)
+tx s14_btn0 nmos sig15_s clk0_s bwd14_s
+tx s14_btp0 pmos sig15_x clk0_s bwd14_s
+tx s14_btn1 nmos sig15_x bwd14_s Gnd
+tx s14_btp1 pmos sig15_s Vdd bwd14_x
+tx s14_btn2 nmos sig15_s bwd14_x clk0_x
+tx s14_btp2 pmos sig15_x bwd14_x clk0_x
+
+# Backward tgate (bwd14 → sig14, controlled by clk1)
+tx s14_btn3 nmos clk1_s bwd14_s sig14_s
+tx s14_btp3 pmos clk1_x bwd14_s sig14_s
+tx s14_btn4 nmos clk1_s bwd14_x sig14_x
+tx s14_btp4 pmos clk1_x bwd14_x sig14_x
+
+# ── Stage 15: sig15 → sig16 (phase 15) ───────────────
+# Forward unlatched buffer (sig15 → fwd15, driven by clk0)
+tx s15_ftn0 nmos sig15_s clk0_s fwd15_s
+tx s15_ftp0 pmos sig15_x clk0_s fwd15_s
+tx s15_ftn1 nmos sig15_x fwd15_s Gnd
+tx s15_ftp1 pmos sig15_s Vdd fwd15_x
+tx s15_ftn2 nmos sig15_s fwd15_x clk0_x
+tx s15_ftp2 pmos sig15_x fwd15_x clk0_x
+
+# Forward tgate (fwd15 → sig16, controlled by clk7)
+tx s15_ftn3 nmos clk7_s fwd15_s sig16_s
+tx s15_ftp3 pmos clk7_x fwd15_s sig16_s
+tx s15_ftn4 nmos clk7_s fwd15_x sig16_x
+tx s15_ftp4 pmos clk7_x fwd15_x sig16_x
+
+# Backward unlatched buffer (sig16 → bwd15, driven by clk1)
+tx s15_btn0 nmos sig16_s clk1_s bwd15_s
+tx s15_btp0 pmos sig16_x clk1_s bwd15_s
+tx s15_btn1 nmos sig16_x bwd15_s Gnd
+tx s15_btp1 pmos sig16_s Vdd bwd15_x
+tx s15_btn2 nmos sig16_s bwd15_x clk1_x
+tx s15_btp2 pmos sig16_x bwd15_x clk1_x
+
+# Backward tgate (bwd15 → sig15, controlled by clk2)
+tx s15_btn3 nmos clk2_s bwd15_s sig15_s
+tx s15_btp3 pmos clk2_x bwd15_s sig15_s
+tx s15_btn4 nmos clk2_s bwd15_x sig15_x
+tx s15_btp4 pmos clk2_x bwd15_x sig15_x

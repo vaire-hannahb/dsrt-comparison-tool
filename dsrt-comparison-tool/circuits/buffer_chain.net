@@ -1,0 +1,25 @@
+schema dsrt-netlist/v0
+
+node Vdd
+node Gnd
+node inp
+node m1
+node m2
+node m3
+node out
+
+# Inverter 1: inp -> m1
+tx tp0 pmos inp Vdd m1
+tx tn0 nmos inp Gnd m1
+
+# Inverter 2: m1 -> m2
+tx tp1 pmos m1 Vdd m2
+tx tn1 nmos m1 Gnd m2
+
+# Inverter 3: m2 -> m3
+tx tp2 pmos m2 Vdd m3
+tx tn2 nmos m2 Gnd m3
+
+# Inverter 4: m3 -> out
+tx tp3 pmos m3 Vdd out
+tx tn3 nmos m3 Gnd out

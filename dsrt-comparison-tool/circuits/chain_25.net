@@ -1,0 +1,55 @@
+schema dsrt-netlist/v0
+
+node gate
+node c0
+node c1
+node c2
+node c3
+node c4
+node c5
+node c6
+node c7
+node c8
+node c9
+node c10
+node c11
+node c12
+node c13
+node c14
+node c15
+node c16
+node c17
+node c18
+node c19
+node c20
+node c21
+node c22
+node c23
+node c24
+node c25
+
+tx t0 nmos gate c0 c1
+tx t1 nmos gate c1 c2
+tx t2 nmos gate c2 c3
+tx t3 nmos gate c3 c4
+tx t4 nmos gate c4 c5
+tx t5 nmos gate c5 c6
+tx t6 nmos gate c6 c7
+tx t7 nmos gate c7 c8
+tx t8 nmos gate c8 c9
+tx t9 nmos gate c9 c10
+tx t10 nmos gate c10 c11
+tx t11 nmos gate c11 c12
+tx t12 nmos gate c12 c13
+tx t13 nmos gate c13 c14
+tx t14 nmos gate c14 c15
+tx t15 nmos gate c15 c16
+tx t16 nmos gate c16 c17
+tx t17 nmos gate c17 c18
+tx t18 nmos gate c18 c19
+tx t19 nmos gate c19 c20
+tx t20 nmos gate c20 c21
+tx t21 nmos gate c21 c22
+tx t22 nmos gate c22 c23
+tx t23 nmos gate c23 c24
+tx t24 nmos gate c24 c25

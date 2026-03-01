@@ -1,0 +1,11 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# Gate open (ctrl=1, ctrl_n=0): inp passes to out
+# Toggle inp, then close gate, then toggle inp again (out should hold)
+init inp=0 ctrl=1 ctrl_n=0
+step 10 inp=1
+step 20 inp=0
+step 30 ctrl=0 ctrl_n=1
+step 40 inp=1
+stop 50

@@ -1,0 +1,64 @@
+schema dsrt-netlist/v0
+
+# Power rails
+node Vdd
+node Gnd
+
+# Clock signals (dual-rail, phases 0-7)
+node clk0_s
+node clk0_x
+node clk1_s
+node clk1_x
+node clk2_s
+node clk2_x
+node clk3_s
+node clk3_x
+node clk4_s
+node clk4_x
+node clk5_s
+node clk5_x
+node clk6_s
+node clk6_x
+node clk7_s
+node clk7_x
+
+# Pipeline data signals (dual-rail, sig0-sig1)
+node sig0_s
+node sig0_x
+node sig1_s
+node sig1_x
+
+# Stage 0 internals
+node fwd0_s
+node fwd0_x
+node bwd0_s
+node bwd0_x
+
+# ── Stage 0: sig0 → sig1 (phase 0) ───────────────────
+# Forward unlatched buffer (sig0 → fwd0, driven by clk1)
+tx s0_ftn0 nmos sig0_s clk1_s fwd0_s
+tx s0_ftp0 pmos sig0_x clk1_s fwd0_s
+tx s0_ftn1 nmos sig0_x fwd0_s Gnd
+tx s0_ftp1 pmos sig0_s Vdd fwd0_x
+tx s0_ftn2 nmos sig0_s fwd0_x clk1_x
+tx s0_ftp2 pmos sig0_x fwd0_x clk1_x
+
+# Forward tgate (fwd0 → sig1, controlled by clk0)
+tx s0_ftn3 nmos clk0_s fwd0_s sig1_s
+tx s0_ftp3 pmos clk0_x fwd0_s sig1_s
+tx s0_ftn4 nmos clk0_s fwd0_x sig1_x
+tx s0_ftp4 pmos clk0_x fwd0_x sig1_x
+
+# Backward unlatched buffer (sig1 → bwd0, driven by clk2)
+tx s0_btn0 nmos sig1_s clk2_s bwd0_s
+tx s0_btp0 pmos sig1_x clk2_s bwd0_s
+tx s0_btn1 nmos sig1_x bwd0_s Gnd
+tx s0_btp1 pmos sig1_s Vdd bwd0_x
+tx s0_btn2 nmos sig1_s bwd0_x clk2_x
+tx s0_btp2 pmos sig1_x bwd0_x clk2_x
+
+# Backward tgate (bwd0 → sig0, controlled by clk3)
+tx s0_btn3 nmos clk3_s bwd0_s sig0_s
+tx s0_btp3 pmos clk3_x bwd0_s sig0_s
+tx s0_btn4 nmos clk3_s bwd0_x sig0_x
+tx s0_btp4 pmos clk3_x bwd0_x sig0_x

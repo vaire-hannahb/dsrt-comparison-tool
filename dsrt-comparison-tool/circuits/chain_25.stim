@@ -1,0 +1,8 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# Drive c0: 0 -> 1 -> 0, watch propagation through chain
+init gate=1 c0=0
+step 10 c0=1
+step 20 c0=0
+stop 30

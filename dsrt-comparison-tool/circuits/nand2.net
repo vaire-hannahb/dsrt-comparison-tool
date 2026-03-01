@@ -1,0 +1,16 @@
+schema dsrt-netlist/v0
+
+node Vdd
+node Gnd
+node a
+node b
+node out
+node mid
+
+# Pull-up: two PMOS in parallel (Vdd to out)
+tx tp0 pmos a Vdd out
+tx tp1 pmos b Vdd out
+
+# Pull-down: two NMOS in series (out to Gnd via mid)
+tx tn0 nmos a out mid
+tx tn1 nmos b mid Gnd

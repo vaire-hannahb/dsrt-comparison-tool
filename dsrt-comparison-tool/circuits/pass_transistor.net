@@ -1,0 +1,7 @@
+schema dsrt-netlist/v0
+
+node gate
+node src
+node drn
+
+tx t0 nmos gate src drn

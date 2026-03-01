@@ -1,0 +1,11 @@
+schema dsrt-stimulus/v0
+timeunit ns
+
+# 4 cascaded inverters: inp -> m1 -> m2 -> m3 -> out
+# Even number of inversions, so out should track inp
+# Toggle inp a few times and watch the chain propagate
+init Vdd=1 Gnd=0 inp=0
+step 10 inp=1
+step 20 inp=0
+step 30 inp=1
+stop 40

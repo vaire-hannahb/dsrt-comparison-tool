@@ -1,0 +1,12 @@
+schema dsrt-netlist/v0
+
+node inp
+node out
+node ctrl
+node ctrl_n
+
+# NMOS pass: ctrl gates inp to out
+tx tn0 nmos ctrl inp out
+
+# PMOS pass: ctrl_n (complement) gates inp to out
+tx tp0 pmos ctrl_n inp out
